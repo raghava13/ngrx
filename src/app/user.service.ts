@@ -10,4 +10,8 @@ export class UserService {
       { id: 2, name: 'Saket' },
     ]).pipe(delay(2000));
   }
+
+  addUser(user: User): Observable<User[]> {
+    return of([user]);
+  }
 }
