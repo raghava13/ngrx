@@ -1,1 +1,8 @@
 <h1>Home</h1>
+
+<!--  -->
+@if((users$ | async)?.isLoading) {
+<div>Loading...</div>
+} @else {
+<div>{{ (users$ | async)?.data | json }}</div>
+}
