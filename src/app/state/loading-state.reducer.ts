@@ -2,9 +2,14 @@
 import { createAction, createReducer, on, props } from '@ngrx/store';
 import { LoadingState, createInitialLoadingState } from './loading-state.model';
 
-export function createLoadingActions<DataType>(featureName: string) {
+export function createLoadingActions<DataType, PayloadType = void>(
+  featureName: string
+) {
   return {
-    load: createAction(`[${featureName}] Load`),
+    load: createAction(
+      `[${featureName}] Load`,
+      props<{ payload?: PayloadType }>()
+    ),
     loadSuccess: createAction(
       `[${featureName}] Load Success`,
       props<{ data: DataType }>()

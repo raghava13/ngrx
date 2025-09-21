@@ -18,6 +18,6 @@ export class AppComponent {
   users$ = this.store.select(selectUsers);
 
   constructor() {
-    this.store.dispatch(userActions.load());
+    this.store.dispatch(userActions.load({}));
   }
 }

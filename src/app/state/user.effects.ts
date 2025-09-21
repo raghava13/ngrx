@@ -9,9 +9,31 @@ import {
 } from './loading-state.effects';
 import { userActions } from './user.actions';
 
+// export const loadUsersEffect = createEffect(
+//   (actions$ = inject(Actions), userService = inject(UserService)) =>
+//     createLoadingEffect(actions$, userActions, () => userService.getUsers()),
+//   { functional: true }
+// );
+
+// export const loadUsersEffect = createEffect(
+//   (actions$ = inject(Actions), userService = inject(UserService)) =>
+//     actions$.pipe(
+//       ofType(userActions.load),
+//       switchMap(({ payload }) =>
+//         handleLoadingEffect(
+//           userActions,
+//           userService.getUsers(payload.page, payload.pageSize)
+//         )
+//       )
+//     ),
+//   { functional: true }
+// );
+
 export const loadUsersEffect = createEffect(
   (actions$ = inject(Actions), userService = inject(UserService)) =>
-    createLoadingEffect(actions$, userActions, () => userService.getUsers()),
+    createLoadingEffect(actions$, userActions, (payload) =>
+      userService.getUsers()
+    ),
   { functional: true }
 );
 

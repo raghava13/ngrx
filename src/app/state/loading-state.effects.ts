@@ -3,9 +3,12 @@ import { Actions, ofType } from '@ngrx/effects';
 import { Observable, of } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
 
-export function handleLoadingEffect<DataType>(
+export function handleLoadingEffect<DataType, PayloadType = void>(
   actions: ReturnType<
-    typeof import('./loading-state.reducer').createLoadingActions<DataType>
+    typeof import('./loading-state.reducer').createLoadingActions<
+      DataType,
+      PayloadType
+    >
   >,
   apiCall$: Observable<DataType>
 ) {
@@ -15,15 +18,34 @@ export function handleLoadingEffect<DataType>(
   );
 }
 
-export function createLoadingEffect<DataType>(
+export function createLoadingEffect<DataType, PayloadType>(
   actions$: Actions,
   actions: ReturnType<
-    typeof import('./loading-state.reducer').createLoadingActions<DataType>
+    typeof import('./loading-state.reducer').createLoadingActions<
+      DataType,
+      PayloadType
+    >
   >,
-  apiCall: () => Observable<DataType>
+  apiCall: (payload: PayloadType | undefined) => Observable<DataType>
 ) {
   return actions$.pipe(
     ofType(actions.load),
-    switchMap(() => handleLoadingEffect(actions, apiCall()))
+    switchMap(({ payload }) => handleLoadingEffect(actions, apiCall(payload)))
   );
 }
+
+// export function createLoadingEffect<DataType, PayloadType>(
+//   actions$: Actions,
+//   actions: ReturnType<
+//     typeof import('./loading-state.reducer').createLoadingActions<
+//       DataType,
+//       PayloadType
+//     >
+//   >,
+//   apiCall: (payload: PayloadType) => Observable<DataType>
+// ) {
+//   return actions$.pipe(
+//     ofType(actions.load),
+//     switchMap(({ payload }) => handleLoadingEffect(actions, apiCall(payload)))
+//   );
+// }
